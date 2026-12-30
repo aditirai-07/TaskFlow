@@ -1,0 +1,56 @@
+
+/* =================================
+   1. MAIN APPLICATION LAYOUT
+================================= */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+
+/* =================================
+   2. DASHBOARD LAYOUT
+================================= */
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.dashboard-body {
+  display: flex;
+  flex: 1;
+  width: 100%;
+}
+
+
+/* =================================
+   3. MAIN CONTENT AREA
+================================= */
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  background-color: var(--background-color);
+}
+
+
+/* =================================
+   4. RESPONSIVE LAYOUT
+================================= */
+
+@media (max-width: 768px) {
+  .dashboard-body {
+    flex-direction: column;
+  }
+
+  .dashboard-content {
+    padding: 20px 16px;
+  }
+}

@@ -1,0 +1,163 @@
+
+/* =================================
+   1. GLOBAL DESIGN VARIABLES
+================================= */
+
+:root {
+  /* Main colours */
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --sidebar-color: #1e293b;
+  --background-color: #f1f5f9;
+  --card-color: #ffffff;
+
+  /* Text colours */
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-light: #94a3b8;
+
+  /* Status colours */
+  --success-color: #16a34a;
+  --warning-color: #f59e0b;
+  --danger-color: #dc2626;
+
+  /* Borders and shadows */
+  --border-color: #e2e8f0;
+  --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  /* Typography */
+  --font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* Rounded corners */
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 16px;
+}
+
+
+/* =================================
+   2. RESET DEFAULT BROWSER STYLING
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* =================================
+   3. HTML AND BODY
+================================= */
+
+html {
+  font-family: var(--font-family);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+
+/* =================================
+   4. REACT ROOT CONTAINER
+================================= */
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+
+/* =================================
+   5. HEADINGS
+================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+
+/* =================================
+   6. PARAGRAPHS AND LINKS
+================================= */
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+
+/* =================================
+   7. BUTTONS
+================================= */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+
+/* =================================
+   8. FORM ELEMENTS
+================================= */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+
+/* =================================
+   9. RESPONSIVE TYPOGRAPHY
+================================= */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  h3 {
+    font-size: 17px;
+  }
+}
