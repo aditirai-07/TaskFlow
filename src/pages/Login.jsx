@@ -1,19 +1,9 @@
 
 import { useState } from "react";
-
-
+import { Navigate, useNavigate } from "react-router-dom";
 import "./Login.css";
 
-
 function Login() {
-    // Check whether the user is already logged in
-  const isLoggedIn = localStorage.getItem("taskflow_loggedIn");
-
-  // Redirect logged-in users to Dashboard
-  if (isLoggedIn === "true") {
-    return <Navigate to="/dashboard" replace />;
-  }
-
   // Store email entered by the user
   const [email, setEmail] = useState("");
 
@@ -23,44 +13,41 @@ function Login() {
   // Store login error message
   const [error, setError] = useState("");
 
-
   // Get navigation function from React Router
   const navigate = useNavigate();
 
+  // Check whether the user is already logged in
+  const isLoggedIn = localStorage.getItem("taskflow_loggedIn");
+
+  // Redirect logged-in users to Dashboard
+  if (isLoggedIn === "true") {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   // Handle login form submission
   const handleLogin = (e) => {
-
     // Prevent browser from refreshing the page
     e.preventDefault();
 
-
     // Check whether email and password are empty
     if (!email.trim() || !password.trim()) {
-
       setError("Please enter both email and password.");
-
       return;
     }
-
 
     // Check email format
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(email.trim())) {
-
       setError("Please enter a valid email address.");
-
       return;
     }
-
 
     // Check demo login credentials
     if (
       email.trim().toLowerCase() === "demo@example.com" &&
       password === "Demo@123"
     ) {
-
       // Clear any previous error
       setError("");
 
@@ -69,51 +56,36 @@ function Login() {
 
       // Navigate to Dashboard
       navigate("/dashboard");
-
     } else {
-
       // Display error for incorrect credentials
       setError("Invalid email or password.");
-
     }
-
   };
 
-
   return (
-
     <div className="login-container">
 
       {/* Login Card */}
       <div className="login-box">
 
-
         {/* Brand and Heading */}
         <div className="login-header">
-
-          <div className="login-logo">
-            T
-          </div>
+          <div className="login-logo">T</div>
 
           <h1>TaskFlow</h1>
 
-          <p>
-            Welcome back!
-          </p>
+          <p>Welcome back!</p>
 
           <span>
             Sign in to continue to your workspace.
           </span>
-
         </div>
-
 
         {/* Login Form */}
         <form onSubmit={handleLogin}>
 
           {/* Email Field */}
           <div className="login-form-group">
-
             <label htmlFor="email">
               Email Address
             </label>
@@ -129,13 +101,10 @@ function Login() {
               }}
               autoComplete="username"
             />
-
           </div>
-
 
           {/* Password Field */}
           <div className="login-form-group">
-
             <label htmlFor="password">
               Password
             </label>
@@ -151,19 +120,14 @@ function Login() {
               }}
               autoComplete="current-password"
             />
-
           </div>
-
 
           {/* Display Error Message */}
           {error && (
-
             <p className="error-message" role="alert">
               {error}
             </p>
-
           )}
-
 
           {/* Login Button */}
           <button
@@ -172,21 +136,16 @@ function Login() {
           >
             Sign In
           </button>
-
         </form>
-
 
         {/* Demo Information */}
         <div className="demo-text">
-
           <p>Demo access available</p>
 
           <span>
             Use your demo account credentials to sign in.
           </span>
-
         </div>
-
 
         {/* Footer */}
         <div className="login-footer">
@@ -194,12 +153,8 @@ function Login() {
         </div>
 
       </div>
-
     </div>
-
   );
-
 }
-
 
 export default Login;
