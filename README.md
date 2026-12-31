@@ -142,3 +142,17 @@ The application is deployed using Vercel and connected to the GitHub repository 
 ---
 
 **TaskFlow – Organise your work. Manage your tasks. Stay productive.**
+
+## Application Screenshots
+
+### 1. Login Page
+![TaskFlow Login](public/screenshots/login.png)
+
+### 2. Dashboard
+![TaskFlow Dashboard](public/screenshots/dashboard.png)
+
+### 3. My Tasks
+![TaskFlow My Tasks](public/screenshots/my-tasks.png)
+
+### 4. Task Details
+![TaskFlow Task Details](public/screenshots/task-details.png)
